@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial‑scale=1.0">
+    <title>🎄 Tarjeta Navideña</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Copos de nieve -->
+    <div class="nieve">
+        <div class="copo">❄</div>
+        <div class="copo">❄</div>
+        <div class="copo">❄</div>
+        <div class="copo">❄</div>
+        <div class="copo">❄</div>
+        <div class="copo">❄</div>
+        <div class="copo">❄</div>
+        <div class="copo">❄</div>
+        <div class="copo">❄</div>
+        <div class="copo">❄</div>
+        <div class="copo">✻</div>
+        <div class="copo">✻</div>
+        <div class="copo">✻</div>
+        <div class="copo">✻</div>
+        <div class="copo">✻</div>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="{{ url_for('static', filename='musica.mp3') }}" type="audio/mpeg">
+        Tu navegador no soporta el audio
+    
+
+    <button id="botonMusica">🔊 ¡Toca para activar la música! 🎶</button>
+
+    <!-- Tarjeta -->
+    <div class="tarjeta">
+        <div class="parte‑superior">
+            <div class="lado‑izquierdo"></div>
+            <div class="lado‑derecho">
+                <div class="muneco‑nieve">
+                    <div class="cabeza"></div>
+                    <div class="cuerpo"></div>
+                    <div class="sombrero"></div>
+                    <div class="bufanda"></div>
+                    <div class="ojos izq"></div>
+                    <div class="ojos der"></div>
+                    <div class="nariz"></div>
+                    <div class="boca"></div>
+                    <div class="boton b1"></div>
+                    <div class="boton b2"></div>
+                </div>
+                <div class="arbol">
+                    <div class="capa c1"></div>
+                    <div class="capa c2"></div>
+                    <div class="capa c3"></div>
+                    <div class="tronco"></div>
+                    <div class="estrella">★</div>
+                </div>
+            </div>
+        </div>
+        <div class="mensaje">
+            <h2>🎄 ¡Feliz Navidad!</h2>
+            <p>Que la alegría de esta Navidad<br>llene tu corazón de amor y paz ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('musica');
+        const boton = document.getElementById('botonMusica');
+
+        boton.addEventListener('click', () => {
+            audio.play().then(() => {
+                boton.innerText = "🔇 Música encendida ✨";
+            }).catch(err => {
+                alert("Ups hubo un error con el sonidito 😭 Revisa que musica.mp3 esté bien en static");
+                console.log(err);
+            })
+        })
+    </script>
+</body>
+</html>
